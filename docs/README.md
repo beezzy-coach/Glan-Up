@@ -9,7 +9,7 @@ Point d'entrée unique de la documentation du projet. Tout document est un fichi
 | DOC-001 | [Cahier des charges](../SPECIFICATIONS.md) | Fonctionnel | Tous | 1.0 | Validé | Chef de projet |
 | DOC-002 | [Spécification fonctionnelle détaillée](fonctionnel/specification-fonctionnelle.md) | Fonctionnel | Développeurs, recette | 0.1 | Brouillon | Chef de projet |
 | DOC-003 | [Architecture technique](../ARCHITECTURE.md) | Technique | Développeurs | 1.0 | Validé | Référent technique |
-| DOC-004 | [Maquettes (wireframes)](../WIREFRAMES.md) | Conception | Développeurs, design | 1.0 | Validé | Référent technique |
+| DOC-004 | [Maquettes (wireframes)](../WIREFRAMES.md) | Conception | Développeurs, design | 1.1 | Validé | Référent technique |
 | DOC-005 | [Backlog](../BACKLOG.md) | Pilotage | Équipe | vivant | En cours | Chef de projet |
 | DOC-006 | [Guide de contribution](../CONTRIBUTING.md) | Processus | Développeurs | 1.0 | Validé | Référent technique |
 | DOC-007 | [Installation sous Windows](guides/installation-windows.md) | Guide | Développeurs | 0.1 | Brouillon | Référent technique |
