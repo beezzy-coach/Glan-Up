@@ -85,6 +85,7 @@ docker compose down -v            # tout arrêter ET effacer la base
 | [WIREFRAMES.md](WIREFRAMES.md) | Maquettes texte des écrans principaux et arbre de composants |
 | [BACKLOG.md](BACKLOG.md) | User Stories classées par difficulté, prêtes pour GitHub Issues |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Comment prendre un ticket, conventions Git, revue de code |
+| [docs/README.md](docs/README.md) | **Documentation (GED)** : registre des documents, guides, spécification détaillée, tests, RGPD |
 
 ## ✅ Ce qui est déjà fait / 🚧 ce qui reste à faire
 
