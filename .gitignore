@@ -1,7 +1,24 @@
-node_modules
-.next
-dist
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environnement
 .env
+.env.*
+!.env.example
+
+# Logs & tests
 *.log
+coverage/
+
+# OS / IDE
 .DS_Store
-coverage
+Thumbs.db
+.vscode/
+.idea/

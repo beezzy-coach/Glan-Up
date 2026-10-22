@@ -1,69 +1,96 @@
+// =============================================================================
+// Glan'Up — modèle de données (Prisma)
+// Doc : https://www.prisma.io/docs/orm/prisma-schema
+//
+// Après toute modification de ce fichier :
+//   npx prisma migrate dev --name <description_courte>
+// =============================================================================
+
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["postgresqlExtensions"]
+  provider = "prisma-client-js"
+  // Cibles binaires : machine locale + conteneur Alpine
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
 }
 
 datasource db {
-  provider   = "postgresql"
-  url        = env("DATABASE_URL")
-  extensions = [postgis]
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
+/// Rôle d'un utilisateur sur la plateforme
 enum Role {
-  FARMER
-  GLEANER
+  FARMER  // Agriculteur : signale des surplus
+  GLEANER // Glaneur : recherche et participe aux collectes
+  ADMIN   // Modération
 }
 
-enum OfferStatus {
-  OPEN
-  CLOSED
+/// Cycle de vie d'un surplus signalé
+enum HarvestStatus {
+  DRAFT     // Brouillon, visible uniquement par l'agriculteur
+  PUBLISHED // Visible par les glaneurs
+  FULL      // Toutes les places sont prises
+  CLOSED    // Collecte terminée ou annulée
 }
 
-enum ReservationStatus {
-  PENDING
-  CONFIRMED
-  CANCELLED
+enum QuantityUnit {
+  KG
+  TONNE
+  CRATE // cagette
 }
 
 model User {
-  id           String        @id @default(uuid())
-  email        String        @unique
-  name         String
-  role         Role
-  createdAt    DateTime      @default(now())
-  offers       Offer[]
-  reservations Reservation[]
+  id           String   @id @default(cuid())
+  email        String   @unique
+  /// Hash bcrypt — ne JAMAIS stocker un mot de passe en clair.
+  /// TODO: À implémenter par le développeur (GLAN-008) — hasher à l'inscription.
+  passwordHash String
+  firstName    String
+  lastName     String
+  role         Role     @default(GLEANER)
+  phone        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  harvests Harvest[]
+  // TODO: À implémenter par le développeur (GLAN-018) — relation vers Booking[]
 }
 
-model Offer {
-  id             String        @id @default(uuid())
-  title          String
-  description    String?
-  product        String
-  quantityKg     Float?
-  address        String
-  latitude       Float
-  longitude      Float
-  availableFrom  DateTime
-  availableUntil DateTime
-  status         OfferStatus   @default(OPEN)
-  farmerId       String
-  farmer         User          @relation(fields: [farmerId], references: [id])
-  reservations   Reservation[]
-  createdAt      DateTime      @default(now())
+/// Un surplus agricole disponible au glanage sur une parcelle
+model Harvest {
+  id                String        @id @default(cuid())
+  title             String
+  /// Culture concernée (ex: "Pommes de terre", "Courgettes")
+  crop              String
+  description       String?
+  estimatedQuantity Float
+  unit              QuantityUnit  @default(KG)
 
-  // TODO: À implémenter par le développeur (GLAN-006) : colonne PostGIS geography(Point, 4326)
-  // pour la recherche par distance (latitude/longitude seuls ne suffisent pas à l'échelle).
+  // Localisation de la parcelle.
+  // TODO: À implémenter par le développeur (GLAN-017) — remplacer/compléter par
+  // une colonne PostGIS `geography(Point, 4326)` pour les recherches par rayon.
+  latitude  Float
+  longitude Float
+  address   String?
+  city      String
+
+  availableFrom    DateTime
+  availableUntil   DateTime
+  /// Nombre maximum de glaneurs acceptés sur la collecte
+  maxGleaners      Int           @default(10)
+  /// Consignes d'accès (bottes, outils à apporter, parking...)
+  accessConditions String?
+  status           HarvestStatus @default(DRAFT)
+
+  farmerId String
+  farmer   User   @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([farmerId])
 }
 
-model Reservation {
-  id        String            @id @default(uuid())
-  offerId   String
-  offer     Offer             @relation(fields: [offerId], references: [id])
-  gleanerId String
-  gleaner   User              @relation(fields: [gleanerId], references: [id])
-  status    ReservationStatus @default(PENDING)
-  createdAt DateTime          @default(now())
-
-  @@unique([offerId, gleanerId])
-}
+// TODO: À implémenter par le développeur (GLAN-018) — modèle Booking
+// (inscription d'un glaneur à une collecte : harvestId, gleanerId, status, createdAt,
+//  contrainte d'unicité @@unique([harvestId, gleanerId])).
