@@ -56,3 +56,40 @@ Niveaux : 🟢 débutant · 🟡 intermédiaire · 🔴 avancé. Chaque ticket e
 
 ## GLAN-012 🟡 Avis après glanage
 - Le glaneur et l'agriculteur peuvent se noter (1 à 5) une fois la réservation confirmée et la date passée.
+
+## GLAN-013 🟢 Page « Mon profil »
+- Afficher et modifier le nom et l'adresse de l'utilisateur connecté (`GET /me`, `PATCH /me`).
+- Afficher ses offres (agriculteur) ou ses réservations (glaneur).
+
+## GLAN-014 🟡 Photos des offres
+- Téléversement d'une ou plusieurs photos par offre (5 Mo max, JPEG/PNG), stockées sur disque en local.
+- Affichage dans la liste et le détail.
+
+## GLAN-015 🟢 Gestion centralisée des erreurs
+- Classe d'erreur applicative (`AppError`) et middleware renvoyant un format JSON homogène (`{ error, details? }`).
+- Remplacer les `res.status(...)` dispersés dans les routes.
+
+## GLAN-016 🟡 Limitation de débit et sécurité
+- Ajouter `helmet` et un rate limiting (`express-rate-limit`), surtout sur `/auth/*`.
+- Restreindre CORS à l'URL du frontend via une variable d'environnement.
+
+## GLAN-017 🟢 Documentation de l'API
+- Générer une spécification OpenAPI (Swagger UI sur `/docs`) à partir des schémas zod.
+
+## GLAN-018 🟡 Expiration automatique des offres
+- Tâche planifiée qui passe en `CLOSED` les offres dont `availableUntil` est dépassée.
+- Test unitaire avec une horloge simulée (`vi.useFakeTimers`).
+
+## GLAN-019 🟡 Tests du frontend
+- Mettre en place Vitest + Testing Library côté frontend.
+- Tester la liste des offres (cas vide, cas rempli, erreur API).
+
+## GLAN-020 🟢 Internationalisation
+- Préparer le frontend à plusieurs langues (français par défaut, anglais en option) sans texte en dur dans les composants.
+
+## GLAN-021 🔴 Tableau de bord de l'impact
+- Statistiques : kilos glanés, nombre de glaneurs actifs, nombre d'agriculteurs participants (requêtes d'agrégation Prisma).
+- Page publique `/impact` avec graphiques.
+
+## GLAN-022 🟢 Déploiement
+- Écrire un guide de déploiement (variables d'environnement, base managée, build des images) dans `docs/DEPLOY.md`.
