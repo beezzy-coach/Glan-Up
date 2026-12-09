@@ -2,7 +2,7 @@
 
 > Mettre en relation les **agriculteurs** qui ont des surplus aux champs et les **citoyens-glaneurs** qui viennent les ramasser, pour lutter contre le gaspillage alimentaire.
 
-**Glan'Up est un projet "bac à sable" open-source** : son objectif premier est de permettre à des développeurs juniors ou en reconversion de **monter en compétences sur un vrai projet full-stack**, ticket après ticket, avec revue de code.
+**Glan'Up est un projet open source** développé ticket après ticket, avec une revue de code systématique.
 
 Le squelette fonctionne déjà de bout en bout (base → API → interface). Les fonctionnalités manquantes sont marquées dans le code par :
 

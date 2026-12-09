@@ -37,11 +37,11 @@ Version texte, si Mermaid ne s'affiche pas :
 
 ## 2. Choix techniques
 
-Les choix privilégient **la valeur pédagogique** et la proximité avec ce qu'on trouve en entreprise.
+Les choix privilégient **la simplicité** et la proximité avec ce qu'on trouve en entreprise.
 
 | Choix | Pourquoi | Alternative écartée |
 |---|---|---|
-| **TypeScript partout** | Un seul langage du front au back ; le typage guide les débutants et sert de documentation. | FastAPI (Python) : excellent, mais deux langages dans le dépôt. |
+| **TypeScript partout** | Un seul langage du front au back ; le typage guide les contributeurs et sert de documentation. | FastAPI (Python) : excellent, mais deux langages dans le dépôt. |
 | **Next.js App Router** | Standard actuel de React ; permet de découvrir composants serveur et client. | SPA Vite + React : plus simple, mais moins représentatif. |
 | **Express 4** | Minimaliste, explicite, énormément de ressources d'apprentissage. | NestJS : trop de « magie » pour débuter. |
 | **Prisma** | Schéma lisible, migrations versionnées, client typé, Prisma Studio. | TypeORM / SQL brut. |

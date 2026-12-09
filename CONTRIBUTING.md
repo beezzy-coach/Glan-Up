@@ -1,6 +1,6 @@
 # Contribuer à Glan'Up
 
-Bienvenue ! Ce projet est fait pour apprendre : **aucune question n'est bête**, et une PR imparfaite vaut mieux qu'une PR jamais ouverte.
+Bienvenue ! **Aucune question n'est bête**, et une PR imparfaite vaut mieux qu'une PR jamais ouverte.
 
 ## 1. Choisir un ticket
 
@@ -58,7 +58,7 @@ L'équipe échange dans l'onglet **[Discussions](https://github.com/beezzy-coach
 
 | Catégorie | Pour quoi faire |
 |---|---|
-| 📣 Annonces | Informations importantes de l'équipe Beezzy (mainteneurs uniquement) |
+| 📣 Annonces | Informations importantes de l'équipe (mainteneurs uniquement) |
 | 🙏 Questions techniques | Bloqué sur un ticket ? Posez la question ; la meilleure réponse est marquée comme solution |
 | 💬 Entraide | Pair programming, retours d'expérience, coups de main |
 | 💡 Idées | Proposer une fonctionnalité avant d'en faire un ticket |
