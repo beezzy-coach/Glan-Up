@@ -52,6 +52,21 @@ Puis ouvrez une **Pull Request** vers `main`, avec `Closes #<numéro de l'issue>
 - Les commentaires portent sur le code, jamais sur la personne. Préférez les questions (« Que se passe-t-il si `id` est vide ? ») aux injonctions.
 - Relire le code des autres est aussi formateur qu'écrire le sien : n'hésitez pas à relire même si vous débutez.
 
+## Communication
+
+L'équipe échange dans l'onglet **[Discussions](https://github.com/beezzy-coach/Glan-Up/discussions)** du dépôt, en complément de vos autres outils. Commencez par lire le [message de bienvenue épinglé](https://github.com/beezzy-coach/Glan-Up/discussions/45) et présentez-vous en y répondant.
+
+| Catégorie | Pour quoi faire |
+|---|---|
+| 📣 Annonces | Informations importantes de l'équipe Beezzy (mainteneurs uniquement) |
+| 🙏 Questions techniques | Bloqué sur un ticket ? Posez la question ; la meilleure réponse est marquée comme solution |
+| 💬 Entraide | Pair programming, retours d'expérience, coups de main |
+| 💡 Idées | Proposer une fonctionnalité avant d'en faire un ticket |
+| 🗓️ Points hebdo | Ce qui est fait, ce qui bloque, ce qui arrive |
+| 🗳️ Sondages | Votes : choix techniques, priorités, créneaux |
+
+Règles : un sujet = une discussion ; citez le ticket concerné (`GLAN-0XX`) ; un bug ou une tâche va dans les **Issues**, pas dans Discussions ; jamais de secret (`.env`, mots de passe, clés) dans un message.
+
 ## 5. Conventions de code
 
 - **TypeScript strict** partout. Évitez `any` ; si vous ne pouvez pas faire autrement, expliquez pourquoi en commentaire.

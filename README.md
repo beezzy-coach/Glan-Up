@@ -102,6 +102,10 @@ docker compose down -v            # tout arrêter ET effacer la base
 | Réservation de places de glanage | 🚧 GLAN-018 |
 | CI GitHub Actions | 🚧 GLAN-020 |
 
+## 💬 Communication
+
+L'équipe échange dans **[Discussions](https://github.com/beezzy-coach/Glan-Up/discussions)** (annonces, questions techniques, entraide, idées, points hebdo, sondages). Commencez par le [message de bienvenue](https://github.com/beezzy-coach/Glan-Up/discussions/45) et présentez-vous ! Les règles d'usage sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## 🤝 Contribuer
 
 Lisez [CONTRIBUTING.md](CONTRIBUTING.md), choisissez un ticket `good first issue` et lancez-vous !
