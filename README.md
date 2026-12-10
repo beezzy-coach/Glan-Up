@@ -82,6 +82,12 @@ Toute la documentation du projet vit dans le **[wiki](https://github.com/beezzy-
 
 | Page du wiki | Contenu |
 |---|---|
+| [SPECIFICATIONS.md](SPECIFICATIONS.md) | Cahier des charges fonctionnel : personas, règles métier, périmètre |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture technique, modèle de données, API, arborescence |
+| [WIREFRAMES.md](WIREFRAMES.md) | Maquettes texte des écrans principaux et arbre de composants |
+| [BACKLOG.md](BACKLOG.md) | User Stories classées par difficulté, prêtes pour GitHub Issues |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Comment prendre un ticket, conventions Git, revue de code |
+| [docs/README.md](docs/README.md) | **Documentation (GED)** : registre des documents, guides, spécification détaillée, tests, RGPD |
 | [Cahier des charges](https://github.com/beezzy-coach/Glan-Up/wiki/Cahier-des-charges) | Personas, règles métier, périmètre, glossaire |
 | [Architecture technique](https://github.com/beezzy-coach/Glan-Up/wiki/Architecture) | Modèle de données, API, arborescence, configuration |
 | [Maquettes](https://github.com/beezzy-coach/Glan-Up/wiki/Maquettes) | Maquettes texte des écrans et arbre de composants |
