@@ -13,6 +13,9 @@ const API_URL =
     ? (process.env.API_URL_INTERNAL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000")
     : (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000");
 
+/** Version de démonstration en ligne (GitHub Pages) : pas d'API, uniquement des données factices. */
+export const DEMO = process.env.NEXT_PUBLIC_DEMO === "true";
+
 export interface HarvestFilters {
   status?: HarvestStatus;
   farmerId?: string;
@@ -37,12 +40,13 @@ export async function fetchHarvests(filters: HarvestFilters = {}): Promise<Fetch
   }
 
   try {
+    if (DEMO) throw new Error("Version de démonstration : pas d'API");
     const res = await fetch(`${API_URL}/api/harvests?${params}`, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const body = (await res.json()) as ListResponse<Harvest>;
     return { data: body.data, fromMock: false };
   } catch (err) {
-    console.warn(`[api] API injoignable (${API_URL}), utilisation des données factices.`, err);
+    if (!DEMO) console.warn(`[api] API injoignable (${API_URL}), utilisation des données factices.`, err);
     const data = MOCK_HARVESTS.filter(
       (h) =>
         (!filters.status || h.status === filters.status) &&

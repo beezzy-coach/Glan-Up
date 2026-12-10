@@ -1,0 +1,59 @@
+# Publie l'interface de Glan'Up sur GitHub Pages, en mode démonstration (données fictives, sans API).
+# - Pull Request : vérifie seulement que la version en ligne se construit.
+# - Fusion sur main : construit et publie.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["frontend/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      # Les pages sont rendues à chaque requête en local ; un export statique impose de les figer au build.
+      - name: Figer les pages pour l'export statique
+        run: grep -rl 'export const dynamic = "force-dynamic"' src/app | xargs -r sed -i 's/export const dynamic = "force-dynamic"/export const dynamic = "force-static"/'
+      - name: Construire la version de démonstration
+        run: npm run build
+        env:
+          GITHUB_PAGES: "true"
+          BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_DEMO: "true"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/out
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
