@@ -5,7 +5,7 @@ Bienvenue ! **Aucune question n'est bête**, et une PR imparfaite vaut mieux qu'
 ## 1. Choisir un ticket
 
 1. Parcourez les [Issues GitHub](../../issues) (ou le [backlog du wiki](https://github.com/beezzy-coach/Glan-Up/wiki/Backlog)).
-2. Commencez par les tickets **`good first issue`** 🟢, puis **`medium`** 🟡, puis **`advanced`** 🔴.
+2. Le niveau est indiqué par la pastille au début du titre : commencez par les tickets 🟢 débutant, puis 🟡 intermédiaire, puis 🔴 avancé.
 3. Commentez l'issue (« Je prends ! ») pour qu'on vous l'assigne, et éviter que deux personnes travaillent sur la même chose.
 4. Cherchez le code concerné : `grep -rn "GLAN-0XX" .` vous montre où intervenir.
 
@@ -85,6 +85,10 @@ Règles : un sujet = une discussion ; citez le ticket concerné (`GLAN-0XX`) ; u
 - Backend : une route → un contrôleur → validation zod → Prisma. Les erreurs passent par `next(err)`.
 - Frontend : composants serveur par défaut, `"use client"` uniquement quand il faut de l'état ou des événements.
 
-## Labels GitHub suggérés
+## Étiquettes
 
-`good first issue` · `medium` · `advanced` · `frontend` · `backend` · `database` · `devops` · `documentation` · `bug`
+Les étiquettes indiquent uniquement les **compétences** mobilisées par un ticket (un ticket peut en avoir plusieurs) :
+
+`frontend` · `backend` · `mobile` · `base de données` · `api & intégration` · `data` · `ia` · `devops` · `cloud` · `cybersécurité` · `tests & qualité` · `ux/ui` · `architecture` · `analyse fonctionnelle` · `gestion de projet` · `documentation`
+
+Le **niveau** est donné par la pastille au début du titre : 🟢 débutant · 🟡 intermédiaire · 🔴 avancé.
