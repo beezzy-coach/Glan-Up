@@ -2,7 +2,7 @@
 
 > Mettre en relation les **agriculteurs** qui ont des surplus aux champs et les **citoyens-glaneurs** qui viennent les ramasser, pour lutter contre le gaspillage alimentaire.
 
-**Glan'Up est un projet "bac à sable" open-source** : son objectif premier est de permettre à des développeurs juniors ou en reconversion de **monter en compétences sur un vrai projet full-stack**, ticket après ticket, avec revue de code.
+**Glan'Up est un projet open source** développé ticket après ticket, avec une revue de code systématique.
 
 Le squelette fonctionne déjà de bout en bout (base → API → interface). Les fonctionnalités manquantes sont marquées dans le code par :
 
@@ -10,7 +10,7 @@ Le squelette fonctionne déjà de bout en bout (base → API → interface). Les
 // TODO: À implémenter par le développeur (GLAN-0XX)
 ```
 
-… et chaque `GLAN-0XX` correspond à une User Story détaillée dans [BACKLOG.md](BACKLOG.md).
+… et chaque `GLAN-0XX` correspond à une User Story détaillée dans le [backlog du wiki](https://github.com/beezzy-coach/Glan-Up/wiki/Backlog).
 
 ---
 
@@ -78,7 +78,9 @@ docker compose down -v            # tout arrêter ET effacer la base
 
 ## 📚 Documentation
 
-| Document | Contenu |
+Toute la documentation du projet vit dans le **[wiki](https://github.com/beezzy-coach/Glan-Up/wiki)**. Chaque membre de l'équipe peut la compléter et la corriger directement, sans passer par une Pull Request (règles dans [CONTRIBUTING.md](CONTRIBUTING.md#documentation-wiki)).
+
+| Page du wiki | Contenu |
 |---|---|
 | [SPECIFICATIONS.md](SPECIFICATIONS.md) | Cahier des charges fonctionnel : personas, règles métier, périmètre |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture technique, modèle de données, API, arborescence |
@@ -86,22 +88,20 @@ docker compose down -v            # tout arrêter ET effacer la base
 | [BACKLOG.md](BACKLOG.md) | User Stories classées par difficulté, prêtes pour GitHub Issues |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Comment prendre un ticket, conventions Git, revue de code |
 | [docs/README.md](docs/README.md) | **Documentation (GED)** : registre des documents, guides, spécification détaillée, tests, RGPD |
+| [Cahier des charges](https://github.com/beezzy-coach/Glan-Up/wiki/Cahier-des-charges) | Personas, règles métier, périmètre, glossaire |
+| [Architecture technique](https://github.com/beezzy-coach/Glan-Up/wiki/Architecture) | Modèle de données, API, arborescence, configuration |
+| [Maquettes](https://github.com/beezzy-coach/Glan-Up/wiki/Maquettes) | Maquettes texte des écrans et arbre de composants |
+| [Backlog](https://github.com/beezzy-coach/Glan-Up/wiki/Backlog) | User Stories classées par difficulté |
+| [Registre documentaire](https://github.com/beezzy-coach/Glan-Up/wiki/Registre-documentaire) | Index complet : guides, spécification détaillée, tests, RGPD, décisions |
+| [Contribuer](CONTRIBUTING.md) | Prendre un ticket, workflow Git, revue de code, documentation |
 
-## ✅ Ce qui est déjà fait / 🚧 ce qui reste à faire
+## ✅ Avancement
 
-| Fonctionnalité | État |
-|---|---|
-| Docker Compose (DB PostGIS, API, front, Adminer) | ✅ |
-| `GET /health` avec vérification de la base | ✅ |
-| Modèles Prisma `User` et `Harvest` + migration + seed | ✅ |
-| `GET /api/harvests` (liste des surplus publiés) | ✅ |
-| Pages Accueil, Recherche, Tableau de bord agriculteur, Connexion | ✅ (statiques / partielles) |
-| Carte simulée des surplus | ✅ (à remplacer : GLAN-016) |
-| Authentification (inscription, connexion, JWT) | 🚧 GLAN-008, GLAN-015 |
-| Création / modification de surplus | 🚧 GLAN-009, GLAN-010, GLAN-014 |
-| Filtres, pagination, recherche par rayon | 🚧 GLAN-011, GLAN-013, GLAN-017 |
-| Réservation de places de glanage | 🚧 GLAN-018 |
-| CI GitHub Actions | 🚧 GLAN-020 |
+L'état des fonctionnalités (fait / à faire) est tenu à jour sur la [page d'accueil du wiki](https://github.com/beezzy-coach/Glan-Up/wiki), et le détail ticket par ticket dans les [issues](https://github.com/beezzy-coach/Glan-Up/issues).
+
+## 💬 Communication
+
+L'équipe échange dans **[Discussions](https://github.com/beezzy-coach/Glan-Up/discussions)** (annonces, questions techniques, entraide, idées, points hebdo, sondages). Commencez par le [message de bienvenue](https://github.com/beezzy-coach/Glan-Up/discussions/46) et présentez-vous ! Les règles d'usage sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 🤝 Contribuer
 

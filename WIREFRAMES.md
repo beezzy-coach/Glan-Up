@@ -1,4 +1,4 @@
-# Maquettes (wireframes) — Glan'Up
+# Maquettes
 
 > Maquettes **basse fidélité** en texte : elles fixent la structure et le contenu, pas le style.
 > Pour chaque écran, l'**arbre de composants** indique comment le découper en React. ✅ = existe déjà dans `frontend/src`, 🚧 = à créer (ticket indiqué).
