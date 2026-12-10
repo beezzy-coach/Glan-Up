@@ -10,7 +10,7 @@ Le squelette fonctionne déjà de bout en bout (base → API → interface). Les
 // TODO: À implémenter par le développeur (GLAN-0XX)
 ```
 
-… et chaque `GLAN-0XX` correspond à une User Story détaillée dans [BACKLOG.md](BACKLOG.md).
+… et chaque `GLAN-0XX` correspond à une User Story détaillée dans le [backlog du wiki](https://github.com/beezzy-coach/Glan-Up/wiki/Backlog).
 
 ---
 
@@ -78,29 +78,20 @@ docker compose down -v            # tout arrêter ET effacer la base
 
 ## 📚 Documentation
 
-| Document | Contenu |
-|---|---|
-| [SPECIFICATIONS.md](SPECIFICATIONS.md) | Cahier des charges fonctionnel : personas, règles métier, périmètre |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture technique, modèle de données, API, arborescence |
-| [WIREFRAMES.md](WIREFRAMES.md) | Maquettes texte des écrans principaux et arbre de composants |
-| [BACKLOG.md](BACKLOG.md) | User Stories classées par difficulté, prêtes pour GitHub Issues |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Comment prendre un ticket, conventions Git, revue de code |
+Toute la documentation du projet vit dans le **[wiki](https://github.com/beezzy-coach/Glan-Up/wiki)**. Chaque membre de l'équipe peut la compléter et la corriger directement, sans passer par une Pull Request (règles dans [CONTRIBUTING.md](CONTRIBUTING.md#documentation-wiki)).
 
-## ✅ Ce qui est déjà fait / 🚧 ce qui reste à faire
-
-| Fonctionnalité | État |
+| Page du wiki | Contenu |
 |---|---|
-| Docker Compose (DB PostGIS, API, front, Adminer) | ✅ |
-| `GET /health` avec vérification de la base | ✅ |
-| Modèles Prisma `User` et `Harvest` + migration + seed | ✅ |
-| `GET /api/harvests` (liste des surplus publiés) | ✅ |
-| Pages Accueil, Recherche, Tableau de bord agriculteur, Connexion | ✅ (statiques / partielles) |
-| Carte simulée des surplus | ✅ (à remplacer : GLAN-016) |
-| Authentification (inscription, connexion, JWT) | 🚧 GLAN-008, GLAN-015 |
-| Création / modification de surplus | 🚧 GLAN-009, GLAN-010, GLAN-014 |
-| Filtres, pagination, recherche par rayon | 🚧 GLAN-011, GLAN-013, GLAN-017 |
-| Réservation de places de glanage | 🚧 GLAN-018 |
-| CI GitHub Actions | 🚧 GLAN-020 |
+| [Cahier des charges](https://github.com/beezzy-coach/Glan-Up/wiki/Cahier-des-charges) | Personas, règles métier, périmètre, glossaire |
+| [Architecture technique](https://github.com/beezzy-coach/Glan-Up/wiki/Architecture) | Modèle de données, API, arborescence, configuration |
+| [Maquettes](https://github.com/beezzy-coach/Glan-Up/wiki/Maquettes) | Maquettes texte des écrans et arbre de composants |
+| [Backlog](https://github.com/beezzy-coach/Glan-Up/wiki/Backlog) | User Stories classées par difficulté |
+| [Registre documentaire](https://github.com/beezzy-coach/Glan-Up/wiki/Registre-documentaire) | Index complet : guides, spécification détaillée, tests, RGPD, décisions |
+| [Contribuer](CONTRIBUTING.md) | Prendre un ticket, workflow Git, revue de code, documentation |
+
+## ✅ Avancement
+
+L'état des fonctionnalités (fait / à faire) est tenu à jour sur la [page d'accueil du wiki](https://github.com/beezzy-coach/Glan-Up/wiki), et le détail ticket par ticket dans les [issues](https://github.com/beezzy-coach/Glan-Up/issues).
 
 ## 💬 Communication
 
